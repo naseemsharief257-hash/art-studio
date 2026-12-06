@@ -1,7 +1,12 @@
+
 import { useEffect, useState } from "react";
+import { Link, useLocation } from "react-router-dom";
 import API_URL from "../services/api";
+import "./AdminPaintings.css";
 
 function AdminPaintings() {
+    const location = useLocation();
+
     const [paintings, setPaintings] = useState([]);
     const [loading, setLoading] = useState(true);
     const [message, setMessage] = useState("");
@@ -16,6 +21,10 @@ function AdminPaintings() {
     const [editingId, setEditingId] = useState(null);
 
     const token = localStorage.getItem("token");
+
+    useEffect(() => {
+        window.scrollTo(0, 0);
+    }, [location.pathname]);
 
     const fetchPaintings = async () => {
         try {
@@ -36,7 +45,6 @@ function AdminPaintings() {
             }
 
             setPaintings(data);
-
         } catch (error) {
             setError("Failed to load paintings");
         } finally {
@@ -100,7 +108,6 @@ function AdminPaintings() {
 
             clearForm();
             fetchPaintings();
-
         } catch (error) {
             setError("Failed to save painting");
         }
@@ -121,136 +128,179 @@ function AdminPaintings() {
     };
 
     if (loading) {
-        return <p>Loading paintings...</p>;
+        return (
+            <div className="admin-paintings-loading">
+                Loading paintings...
+            </div>
+        );
     }
 
     return (
-        <div>
-            <h1>Admin - Manage Paintings</h1>
+        <div className="admin-paintings-page">
+            <nav className="admin-paintings-navbar">
+                <Link to="/" className="admin-paintings-brand">
+                    Art Studio
+                </Link>
 
-            {message && <p>{message}</p>}
-            {error && <p>{error}</p>}
+                <div className="admin-paintings-nav-links">
+                    <Link to="/admin">Dashboard</Link>
+                    <Link to="/admin/paintings" className="active">
+                        Manage Paintings
+                    </Link>
+                </div>
+            </nav>
 
-            <h2>
-                {editingId
-                    ? "Edit Painting"
-                    : "Add New Painting"}
-            </h2>
+            <header className="admin-paintings-header">
+                <p>ART STUDIO ADMINISTRATION</p>
+                <h1>Manage Paintings</h1>
+                <span>Add new artwork or update your collection.</span>
+            </header>
 
-            <form onSubmit={handleSubmit}>
-
-                <input
-                    type="text"
-                    placeholder="Title"
-                    value={title}
-                    onChange={(e) => setTitle(e.target.value)}
-                    required
-                />
-
-                <br /><br />
-
-                <input
-                    type="text"
-                    placeholder="Artist"
-                    value={artist}
-                    onChange={(e) => setArtist(e.target.value)}
-                    required
-                />
-
-                <br /><br />
-
-                <textarea
-                    placeholder="Description"
-                    value={description}
-                    onChange={(e) =>
-                        setDescription(e.target.value)
-                    }
-                    required
-                />
-
-                <br /><br />
-
-                <input
-                    type="number"
-                    placeholder="Price"
-                    value={price}
-                    onChange={(e) => setPrice(e.target.value)}
-                    required
-                />
-
-                <br /><br />
-
-                <input
-                    type="text"
-                    placeholder="Image URL"
-                    value={imageUrl}
-                    onChange={(e) =>
-                        setImageUrl(e.target.value)
-                    }
-                    required
-                />
-
-                <br /><br />
-
-                <button type="submit">
-                    {editingId
-                        ? "Update Painting"
-                        : "Add Painting"}
-                </button>
-
-                {editingId && (
-                    <button
-                        type="button"
-                        onClick={clearForm}
-                    >
-                        Cancel Edit
-                    </button>
+            <main className="admin-paintings-content">
+                {message && (
+                    <div className="admin-paintings-message success">
+                        {message}
+                    </div>
                 )}
 
-            </form>
-
-            <hr />
-
-            <h2>All Paintings</h2>
-
-            {paintings.length === 0 ? (
-                <p>No paintings found.</p>
-            ) : (
-                paintings.map((painting) => (
-                    <div key={painting._id}>
-
-                        <h3>{painting.title}</h3>
-
-                        <p>
-                            Artist: {painting.artist}
-                        </p>
-
-                        <p>
-                            Price: ₹{painting.price}
-                        </p>
-
-                        <p>
-                            Status:{" "}
-                            {painting.available
-                                ? "Available"
-                                : "Sold"}
-                        </p>
-
-                        {painting.available && (
-                            <button
-                                onClick={() =>
-                                    startEditing(painting)
-                                }
-                            >
-                                Edit
-                            </button>
-                        )}
-
-                        <hr />
-
+                {error && (
+                    <div className="admin-paintings-message error">
+                        {error}
                     </div>
-                ))
-            )}
+                )}
+
+                <section className="admin-paintings-form-section">
+                    <h2>
+                        {editingId ? "Edit Painting" : "Add New Painting"}
+                    </h2>
+
+                    <p className="admin-paintings-subtitle">
+                        Enter the artwork details below.
+                    </p>
+
+                    <form
+                        className="admin-paintings-form"
+                        onSubmit={handleSubmit}
+                    >
+                        <label>Painting Title</label>
+                        <input
+                            type="text"
+                            placeholder="Enter painting title"
+                            value={title}
+                            onChange={(e) => setTitle(e.target.value)}
+                            required
+                        />
+
+                        <label>Artist Name</label>
+                        <input
+                            type="text"
+                            placeholder="Enter artist name"
+                            value={artist}
+                            onChange={(e) => setArtist(e.target.value)}
+                            required
+                        />
+
+                        <label>Description</label>
+                        <textarea
+                            placeholder="Describe the artwork"
+                            value={description}
+                            onChange={(e) => setDescription(e.target.value)}
+                            required
+                            rows="4"
+                        />
+
+                        <label>Price (₹)</label>
+                        <input
+                            type="number"
+                            placeholder="Enter price"
+                            value={price}
+                            onChange={(e) => setPrice(e.target.value)}
+                            required
+                            min="0"
+                        />
+
+                        <label>Image URL</label>
+                        <input
+                            type="text"
+                            placeholder="Paste painting image URL"
+                            value={imageUrl}
+                            onChange={(e) => setImageUrl(e.target.value)}
+                            required
+                        />
+
+                        <div className="admin-paintings-form-actions">
+                            <button type="submit" className="admin-paintings-button">
+                                {editingId ? "Update Painting" : "Add Painting"}
+                            </button>
+
+                            {editingId && (
+                                <button
+                                    type="button"
+                                    className="admin-paintings-button secondary"
+                                    onClick={clearForm}
+                                >
+                                    Cancel Edit
+                                </button>
+                            )}
+                        </div>
+                    </form>
+                </section>
+
+                <section className="admin-paintings-list-section">
+                    <div className="admin-paintings-list-heading">
+                        <div>
+                            <p>YOUR COLLECTION</p>
+                            <h2>All Paintings</h2>
+                        </div>
+                        <span>{paintings.length} paintings</span>
+                    </div>
+
+                    {paintings.length === 0 ? (
+                        <div className="admin-paintings-empty">
+                            No paintings found. Add your first painting above.
+                        </div>
+                    ) : (
+                        <div className="admin-paintings-grid">
+                            {paintings.map((painting) => (
+                                <article
+                                    className="admin-painting-card"
+                                    key={painting._id}
+                                >
+                                    {painting.imageUrl && (
+                                        <img
+                                            src={painting.imageUrl}
+                                            alt={painting.title}
+                                        />
+                                    )}
+
+                                    <div className="admin-painting-card-content">
+                                        <span className="admin-painting-status">
+                                            {painting.available
+                                                ? "Available"
+                                                : "Sold"}
+                                        </span>
+
+                                        <h3>{painting.title}</h3>
+                                        <p>By {painting.artist}</p>
+
+                                        <strong>₹{painting.price}</strong>
+
+                                        <button
+                                            type="button"
+                                            className="admin-paintings-button"
+                                            onClick={() =>
+                                                startEditing(painting)
+                                            }
+                                        >
+                                            Edit Painting
+                                        </button>
+                                    </div>
+                                </article>
+                            ))}
+                        </div>
+                    )}
+                </section>
+            </main>
         </div>
     );
 }

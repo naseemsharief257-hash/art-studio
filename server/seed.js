@@ -1,6 +1,8 @@
+
 const mongoose = require("mongoose");
 const dotenv = require("dotenv");
 const fs = require("fs");
+const path = require("path");
 const bcrypt = require("bcryptjs");
 
 const Painting = require("./models/Painting");
@@ -9,30 +11,41 @@ const User = require("./models/User");
 dotenv.config();
 
 const seedData = JSON.parse(
-    fs.readFileSync("./data/seed.json", "utf-8")
+    fs.readFileSync(
+        path.join(__dirname, "data", "seed.json"),
+        "utf-8"
+    )
 );
 
 const seedDatabase = async () => {
     try {
+        if (!process.env.MONGO_URI) {
+            throw new Error("MONGO_URI is missing from server/.env");
+        }
+
         await mongoose.connect(process.env.MONGO_URI);
 
-        console.log("MongoDB connected");
+        console.log("MongoDB connected successfully");
 
-        // Seed paintings
-        await Painting.deleteMany();
+        // Update existing painting image paths without deleting paintings
+        for (const painting of seedData.paintings) {
+            const result = await Painting.updateOne(
+                { title: painting.title },
+                {
+                    $set: {
+                        imageUrl: painting.imageUrl
+                    }
+                }
+            );
 
-        const paintings = seedData.paintings.map((painting) => ({
-            title: painting.title,
-            artist: painting.artist,
-            description: painting.description,
-            price: painting.price,
-            imageUrl: painting.imageUrl,
-            available: painting.status === "available"
-        }));
+            if (result.matchedCount > 0) {
+                console.log(`Image path updated: ${painting.title}`);
+            } else {
+                console.log(`Painting not found: ${painting.title}`);
+            }
+        }
 
-        await Painting.insertMany(paintings);
-
-        console.log("Paintings seeded successfully");
+        console.log("Painting image path update completed");
 
         // Create demo admin if it does not already exist
         const adminEmail = "admin@artstudio.com";
@@ -59,10 +72,16 @@ const seedDatabase = async () => {
             console.log("Demo admin already exists");
         }
 
-        process.exit();
+        console.log("Database setup completed successfully");
+
     } catch (error) {
-        console.log("Seed failed:", error.message);
-        process.exit(1);
+        console.error("Seed failed:", error.message);
+
+    } finally {
+        if (mongoose.connection.readyState !== 0) {
+            await mongoose.disconnect();
+            console.log("MongoDB disconnected");
+        }
     }
 };
 

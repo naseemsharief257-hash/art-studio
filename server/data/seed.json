@@ -1,3 +1,4 @@
+
 {
   "currency": "INR",
   "paintings": [
@@ -7,7 +8,7 @@
       "artist": "Meera Kumari",
       "description": "Madhubani style. Natural pigments on handmade paper, 45 x 60 cm.",
       "price": 6500,
-      "imageUrl": "images/p-001.jpg",
+      "imageUrl": "/images/p-001.jpg",
       "status": "available"
     },
     {
@@ -16,7 +17,7 @@
       "artist": "Anil Gavit",
       "description": "Warli style. White rice-paste motifs on a brown canvas board, 25 x 25 cm.",
       "price": 1800,
-      "imageUrl": "images/p-002.jpg",
+      "imageUrl": "/images/p-002.jpg",
       "status": "available"
     },
     {
@@ -25,7 +26,7 @@
       "artist": "Revathi Iyer",
       "description": "Tanjore style. Gold foil and glass stones on a wooden board, 60 x 75 cm.",
       "price": 24500,
-      "imageUrl": "images/p-003.jpg",
+      "imageUrl": "/images/p-003.jpg",
       "status": "available"
     },
     {
@@ -34,7 +35,7 @@
       "artist": "Bikram Swain",
       "description": "Pattachitra style. Natural colours on tussar cloth, 40 x 120 cm. Ten avatars of Vishnu in a long panel.",
       "price": 12000,
-      "imageUrl": "images/p-004.jpg",
+      "imageUrl": "/images/p-004.jpg",
       "status": "sold"
     },
     {
@@ -43,7 +44,7 @@
       "artist": "Padma Reddy",
       "description": "Kalamkari style. Hand-painted vegetable dyes on cotton, 60 x 90 cm.",
       "price": 9200,
-      "imageUrl": "images/p-005.jpg",
+      "imageUrl": "/images/p-005.jpg",
       "status": "available"
     },
     {
@@ -52,7 +53,7 @@
       "artist": "Mohan Markam",
       "description": "Gond style. Acrylic on canvas, 50 x 70 cm. Birds, deer and trees filled with fine dots and lines.",
       "price": 7300,
-      "imageUrl": "images/p-006.jpg",
+      "imageUrl": "/images/p-006.jpg",
       "status": "available"
     },
     {
@@ -61,7 +62,7 @@
       "artist": "Ramesh Naidu",
       "description": "Cheriyal style from Telangana. Poster colours on cloth, 45 x 90 cm.",
       "price": 6800,
-      "imageUrl": "images/p-007.jpg",
+      "imageUrl": "/images/p-007.jpg",
       "status": "available"
     },
     {
@@ -70,7 +71,7 @@
       "artist": "Kishan Singh Rathore",
       "description": "Miniature style. Mineral colours on paper, 30 x 40 cm.",
       "price": 15500,
-      "imageUrl": "images/p-008.jpg",
+      "imageUrl": "/images/p-008.jpg",
       "status": "available"
     },
     {
@@ -79,7 +80,7 @@
       "artist": "Gopal Sharma",
       "description": "Pichwai style. Pigments and gold on cloth, 60 x 90 cm.",
       "price": 18000,
-      "imageUrl": "images/p-009.jpg",
+      "imageUrl": "/images/p-009.jpg",
       "status": "sold"
     },
     {
@@ -88,7 +89,7 @@
       "artist": "Lakshmi Prasad",
       "description": "Nirmal style from Telangana. Gold-toned colours on wood, 30 x 45 cm.",
       "price": 5400,
-      "imageUrl": "images/p-010.jpg",
+      "imageUrl": "/images/p-010.jpg",
       "status": "available"
     },
     {
@@ -97,7 +98,7 @@
       "artist": "Sreeja Nair",
       "description": "Kerala mural style. Natural pigments on a wooden panel, 40 x 50 cm.",
       "price": 11000,
-      "imageUrl": "images/p-011.jpg",
+      "imageUrl": "/images/p-011.jpg",
       "status": "available"
     },
     {
@@ -106,7 +107,7 @@
       "artist": "Arjun Mishra",
       "description": "Oil on canvas, 90 x 120 cm. A wide evening scene of the Ganga aarti, with rows of floating diyas, boats near the steps, and temple spires fading into the haze. This long description is here on purpose, so that your layout is tested with a lot of text.",
       "price": 25000,
-      "imageUrl": "images/p-012.jpg",
+      "imageUrl": "/images/p-012.jpg",
       "status": "available"
     }
   ],

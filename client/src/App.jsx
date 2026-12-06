@@ -1,6 +1,8 @@
+
 import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import { useAuth } from "./context/AuthContext";
 
+import Home from "./pages/Home";
 import Login from "./pages/Login";
 import Register from "./pages/Register";
 import CustomerDashboard from "./pages/CustomerDashboard";
@@ -35,6 +37,13 @@ function App() {
         <BrowserRouter>
             <Routes>
 
+                {/* Public homepage */}
+                <Route
+                    path="/"
+                    element={<Home />}
+                />
+
+                {/* Authentication */}
                 <Route
                     path="/login"
                     element={<Login />}
@@ -45,6 +54,7 @@ function App() {
                     element={<Register />}
                 />
 
+                {/* Customer pages */}
                 <Route
                     path="/customer"
                     element={
@@ -90,6 +100,7 @@ function App() {
                     }
                 />
 
+                {/* Admin pages */}
                 <Route
                     path="/admin"
                     element={
@@ -108,11 +119,10 @@ function App() {
                     }
                 />
 
+                {/* Unknown routes */}
                 <Route
-                    path="/"
-                    element={
-                        <Navigate to="/login" replace />
-                    }
+                    path="*"
+                    element={<Navigate to="/" replace />}
                 />
 
             </Routes>

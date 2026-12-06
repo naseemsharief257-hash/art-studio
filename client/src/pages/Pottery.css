@@ -1,0 +1,572 @@
+
+.pottery-page {
+    min-height: 100vh;
+    background: #faf6ef;
+    color: #49352b;
+    font-family: "DM Sans", sans-serif;
+}
+
+.pottery-nav {
+    min-height: 76px;
+    padding: 0 7%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    background: #fffdf8;
+    border-bottom: 1px solid #eee3d6;
+}
+
+.pottery-brand {
+    color: #85412f;
+    text-decoration: none;
+    font-family: "Playfair Display", serif;
+    font-size: 23px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.pottery-brand-icon {
+    margin-right: 9px;
+    color: #a6533b;
+}
+
+.pottery-nav-links {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+
+.pottery-nav-links a {
+    position: relative;
+    padding: 28px 0;
+    color: #705c50;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+    transition: color 0.2s ease;
+}
+
+.pottery-nav-links a:hover,
+.pottery-nav-links a.active {
+    color: #a6533b;
+}
+
+.pottery-nav-links a.active::after {
+    position: absolute;
+    right: 0;
+    bottom: 18px;
+    left: 0;
+    height: 2px;
+    background: #a6533b;
+    content: "";
+}
+
+.pottery-hero {
+    min-height: 420px;
+    padding: 65px 12%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 50px;
+    overflow: hidden;
+    background: #e9d9c5;
+}
+
+.pottery-hero-content {
+    max-width: 570px;
+}
+
+.pottery-eyebrow {
+    color: #a6533b;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2.5px;
+}
+
+.pottery-hero h1 {
+    margin: 18px 0;
+    color: #49352b;
+    font-family: "Playfair Display", serif;
+    font-size: clamp(42px, 5vw, 64px);
+    font-weight: 600;
+    line-height: 1.12;
+}
+
+.pottery-hero-content > p {
+    max-width: 480px;
+    color: #705c50;
+    font-size: 15px;
+    line-height: 1.9;
+}
+
+.pottery-hero-button {
+    display: inline-block;
+    margin-top: 20px;
+    padding: 14px 25px;
+    border-radius: 3px;
+    background: #a6533b;
+    color: #fffdf8;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 700;
+    transition: background 0.2s ease;
+}
+
+.pottery-hero-button:hover,
+.pottery-submit:hover {
+    background: #85412f;
+}
+
+.pottery-hero-art {
+    width: 270px;
+    height: 270px;
+    flex: 0 0 270px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.pottery-art-circle {
+    width: 235px;
+    height: 235px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid rgba(133, 65, 47, 0.45);
+    border-radius: 50%;
+    background: rgba(255, 253, 248, 0.4);
+}
+
+.pottery-art-circle span {
+    color: #a6533b;
+    font-family: "Playfair Display", serif;
+    font-size: 105px;
+}
+
+.pottery-art-caption {
+    position: absolute;
+    right: -25px;
+    bottom: 5px;
+    padding: 15px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    background: #fffdf8;
+    box-shadow: 0 8px 25px rgba(73, 53, 43, 0.1);
+}
+
+.pottery-art-caption span {
+    color: #a6533b;
+    font-size: 9px;
+    letter-spacing: 1.5px;
+}
+
+.pottery-art-caption strong {
+    color: #49352b;
+    font-family: "Playfair Display", serif;
+    font-size: 17px;
+}
+
+.pottery-main {
+    width: min(1100px, 88%);
+    margin: 0 auto;
+    padding: 75px 0;
+}
+
+.pottery-intro {
+    max-width: 620px;
+    margin: 0 auto 38px;
+    text-align: center;
+}
+
+.pottery-intro h2,
+.pottery-form-heading h2,
+.pottery-requests-heading h2 {
+    margin: 12px 0;
+    color: #49352b;
+    font-family: "Playfair Display", serif;
+    font-size: 34px;
+    font-weight: 600;
+}
+
+.pottery-intro p,
+.pottery-form-heading p {
+    color: #806d60;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.pottery-alert {
+    margin: 18px 0;
+    padding: 14px 18px;
+    border-radius: 4px;
+    font-size: 14px;
+}
+
+.pottery-alert.success {
+    border: 1px solid #cbd7c1;
+    background: #edf2e8;
+    color: #48613d;
+}
+
+.pottery-alert.error {
+    border: 1px solid #e4c4b9;
+    background: #fbefeb;
+    color: #9a3f2d;
+}
+
+.pottery-form-card {
+    padding: 38px;
+    border: 1px solid #eee3d6;
+    border-radius: 7px;
+    background: #fffdf8;
+    box-shadow: 0 12px 35px rgba(73, 53, 43, 0.05);
+    scroll-margin-top: 25px;
+}
+
+.pottery-form-heading {
+    margin-bottom: 28px;
+}
+
+.pottery-form-heading h2 {
+    font-size: 29px;
+}
+
+.pottery-form-heading p {
+    margin: 0;
+}
+
+.pottery-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 23px;
+}
+
+.pottery-field {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.pottery-field label {
+    color: #594338;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.pottery-field input,
+.pottery-field select {
+    width: 100%;
+    min-height: 48px;
+    padding: 0 13px;
+    border: 1px solid #e4d7c8;
+    border-radius: 4px;
+    outline: none;
+    background: #fffaf3;
+    color: #49352b;
+    font: inherit;
+    font-size: 14px;
+}
+
+.pottery-field input:focus,
+.pottery-field select:focus {
+    border-color: #a6533b;
+    box-shadow: 0 0 0 3px rgba(166, 83, 59, 0.1);
+}
+
+.pottery-form-actions {
+    margin-top: 28px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.pottery-submit,
+.pottery-cancel-edit {
+    min-height: 46px;
+    padding: 0 23px;
+    border: none;
+    border-radius: 3px;
+    cursor: pointer;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    transition: background 0.2s ease;
+}
+
+.pottery-submit {
+    background: #a6533b;
+    color: white;
+}
+
+.pottery-cancel-edit {
+    border: 1px solid #d9c9b9;
+    background: transparent;
+    color: #705c50;
+}
+
+.pottery-cancel-edit:hover {
+    background: #f3e9dd;
+}
+
+.pottery-requests {
+    margin-top: 75px;
+}
+
+.pottery-requests-heading {
+    margin-bottom: 25px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+}
+
+.pottery-requests-heading h2 {
+    margin-bottom: 0;
+}
+
+.pottery-count {
+    padding: 9px 15px;
+    border-radius: 30px;
+    background: #f1e4d5;
+    color: #85412f;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.pottery-request-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.pottery-request-card {
+    padding: 25px;
+    border: 1px solid #eee3d6;
+    border-radius: 6px;
+    background: #fffdf8;
+    box-shadow: 0 8px 25px rgba(73, 53, 43, 0.04);
+}
+
+.pottery-request-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.pottery-item-icon {
+    color: #a6533b;
+    font-size: 27px;
+}
+
+.pottery-status {
+    padding: 6px 11px;
+    border-radius: 20px;
+    background: #f1e4d5;
+    color: #85412f;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: capitalize;
+}
+
+.pottery-status.cancelled {
+    background: #f7e8e4;
+    color: #a04435;
+}
+
+.pottery-status.completed,
+.pottery-status.approved {
+    background: #e9efe4;
+    color: #526c45;
+}
+
+.pottery-request-card h3 {
+    margin: 16px 0 5px;
+    color: #49352b;
+    font-family: "Playfair Display", serif;
+    font-size: 25px;
+}
+
+.pottery-glaze {
+    margin: 0;
+    color: #a6533b;
+    font-size: 13px;
+}
+
+.pottery-request-details {
+    margin-top: 22px;
+    padding: 16px 0;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+    border-top: 1px solid #eee3d6;
+    border-bottom: 1px solid #eee3d6;
+}
+
+.pottery-request-details div {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.pottery-request-details span {
+    color: #99877a;
+    font-size: 11px;
+}
+
+.pottery-request-details strong {
+    color: #49352b;
+    font-size: 13px;
+}
+
+.pottery-request-actions {
+    margin-top: 18px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.pottery-edit-button,
+.pottery-cancel-button {
+    padding: 10px 15px;
+    border: 1px solid #a6533b;
+    border-radius: 3px;
+    background: transparent;
+    color: #a6533b;
+    cursor: pointer;
+    font: inherit;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.pottery-edit-button:hover {
+    background: #f5e9df;
+}
+
+.pottery-cancel-button {
+    border-color: #d8b9ad;
+    color: #984b3a;
+}
+
+.pottery-cancel-button:hover {
+    background: #fbefeb;
+}
+
+.pottery-empty {
+    padding: 50px 20px;
+    border: 1px dashed #d9c9b9;
+    border-radius: 6px;
+    background: #fffdf8;
+    text-align: center;
+}
+
+.pottery-empty > span {
+    color: #a6533b;
+    font-size: 35px;
+}
+
+.pottery-empty h3 {
+    margin: 12px 0 7px;
+    color: #49352b;
+    font-family: "Playfair Display", serif;
+    font-size: 23px;
+}
+
+.pottery-empty p {
+    color: #806d60;
+    font-size: 13px;
+}
+
+.pottery-footer {
+    padding: 30px 20px;
+    background: #49352b;
+    color: #fffdf8;
+    text-align: center;
+}
+
+.pottery-footer span {
+    font-family: "Playfair Display", serif;
+    font-size: 20px;
+}
+
+.pottery-footer p {
+    margin: 8px 0 0;
+    color: #e9d9c5;
+    font-size: 12px;
+}
+
+.pottery-loading {
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+    background: #faf6ef;
+    color: #85412f;
+    font-size: 16px;
+}
+
+@media (max-width: 750px) {
+    .pottery-nav {
+        padding: 18px 6%;
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .pottery-nav-links {
+        width: 100%;
+        gap: 20px;
+        overflow-x: auto;
+    }
+
+    .pottery-nav-links a {
+        padding: 10px 0;
+        white-space: nowrap;
+    }
+
+    .pottery-nav-links a.active::after {
+        bottom: 3px;
+    }
+
+    .pottery-hero {
+        padding: 55px 8%;
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .pottery-hero-art {
+        align-self: center;
+    }
+
+    .pottery-main {
+        width: 90%;
+        padding: 55px 0;
+    }
+
+    .pottery-form-card {
+        padding: 25px 20px;
+    }
+
+    .pottery-form-grid,
+    .pottery-request-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 420px) {
+    .pottery-hero-art {
+        transform: scale(0.85);
+        transform-origin: left center;
+    }
+
+    .pottery-intro h2,
+    .pottery-form-heading h2,
+    .pottery-requests-heading h2 {
+        font-size: 28px;
+    }
+
+    .pottery-requests-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}

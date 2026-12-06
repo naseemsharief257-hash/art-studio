@@ -1,0 +1,630 @@
+
+.wall-page {
+    min-height: 100vh;
+    background: #faf5ed;
+    color: #49352b;
+    font-family: "DM Sans", sans-serif;
+}
+
+/* Navigation */
+
+.wall-navbar {
+    min-height: 80px;
+    padding: 15px 7%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    background: #fffaf3;
+    border-bottom: 1px solid #eadbcb;
+}
+
+.wall-logo {
+    color: #49352b;
+    font-family: "Playfair Display", serif;
+    font-size: 26px;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.wall-logo span {
+    color: #a6533b;
+}
+
+.wall-nav-links {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+.wall-nav-links a {
+    position: relative;
+    padding: 10px 0;
+    color: #655044;
+    font-size: 12px;
+    text-decoration: none;
+}
+
+.wall-nav-links a:hover,
+.wall-nav-links a.wall-active {
+    color: #a6533b;
+}
+
+.wall-nav-links a.wall-active {
+    font-weight: 700;
+}
+
+.wall-nav-links a.wall-active::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background: #a6533b;
+}
+
+.wall-back-button {
+    padding: 11px 17px;
+    border: 1px solid #a6533b;
+    border-radius: 4px;
+    color: #a6533b;
+    font-size: 12px;
+    text-decoration: none;
+}
+
+/* Hero */
+
+.wall-hero {
+    position: relative;
+    overflow: hidden;
+    min-height: 390px;
+    padding: 85px 10%;
+    display: flex;
+    align-items: center;
+    background: #f1e4d5;
+}
+
+.wall-hero-content {
+    max-width: 620px;
+    position: relative;
+    z-index: 1;
+}
+
+.wall-hero-content > p:first-child {
+    color: #a6533b;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 3px;
+}
+
+.wall-hero h1 {
+    margin: 22px 0;
+    color: #49352b;
+    font-family: "Playfair Display", serif;
+    font-size: 55px;
+    line-height: 1.2;
+}
+
+.wall-hero h1 span {
+    color: #a6533b;
+    font-style: italic;
+}
+
+.wall-hero-description {
+    max-width: 490px;
+    color: #756458;
+    font-size: 14px;
+    line-height: 1.9;
+}
+
+.wall-hero-button {
+    display: inline-block;
+    margin-top: 25px;
+    padding: 14px 23px;
+    background: #a6533b;
+    color: white;
+    font-size: 12px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.wall-hero-button:hover {
+    background: #803e2d;
+    transform: translateY(-2px);
+}
+
+.wall-hero-decoration {
+    position: absolute;
+    right: 10%;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #dfc7b0;
+    font-size: 190px;
+}
+
+/* Main */
+
+.wall-main {
+    max-width: 1150px;
+    width: 88%;
+    margin: auto;
+    padding: 75px 0;
+}
+
+.wall-section-heading {
+    margin-bottom: 35px;
+}
+
+.wall-section-heading > p {
+    color: #a6533b;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.wall-section-heading h2 {
+    margin: 12px 0;
+    color: #49352b;
+    font-family: "Playfair Display", serif;
+    font-size: 34px;
+}
+
+.wall-section-heading > span {
+    color: #88786d;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+/* Booking layout */
+
+.wall-booking-layout {
+    display: grid;
+    grid-template-columns: 1.4fr 0.8fr;
+    gap: 30px;
+    align-items: stretch;
+}
+
+/* Form */
+
+.wall-booking-form {
+    padding: 35px;
+    background: #fffaf3;
+    border: 1px solid #eadbcb;
+}
+
+.wall-form-heading {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 28px;
+}
+
+.wall-form-heading span {
+    color: #a6533b;
+    font-size: 26px;
+}
+
+.wall-form-heading h3 {
+    font-family: "Playfair Display", serif;
+    font-size: 23px;
+}
+
+.wall-form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 23px;
+}
+
+.wall-form-group label {
+    color: #49352b;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.wall-form-group input,
+.wall-form-group textarea {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid #e5d8c9;
+    border-radius: 3px;
+    outline: none;
+    background: #fffdf9;
+    color: #49352b;
+    font-family: inherit;
+    font-size: 13px;
+    box-sizing: border-box;
+}
+
+.wall-form-group input:focus,
+.wall-form-group textarea:focus {
+    border-color: #a6533b;
+    box-shadow: 0 0 0 2px rgba(166, 83, 59, 0.1);
+}
+
+.wall-form-group textarea {
+    resize: vertical;
+}
+
+.wall-form-group small {
+    color: #99887c;
+    font-size: 10px;
+}
+
+.wall-submit-button {
+    width: 100%;
+    padding: 15px;
+    border: none;
+    border-radius: 3px;
+    background: #a6533b;
+    color: white;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.wall-submit-button:hover:not(:disabled) {
+    background: #803e2d;
+}
+
+.wall-submit-button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.wall-form-note {
+    margin-top: 15px;
+    color: #99887c;
+    font-size: 11px;
+    text-align: center;
+}
+
+/* Price card */
+
+.wall-price-card {
+    position: relative;
+    overflow: hidden;
+    padding: 38px 30px;
+    background: #ead9c8;
+}
+
+.wall-price-decoration {
+    color: #b47a61;
+    font-size: 35px;
+}
+
+.wall-price-card > p {
+    margin-top: 25px;
+    color: #95604b;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.wall-price-card h3 {
+    margin: 13px 0 5px;
+    color: #49352b;
+    font-family: "Playfair Display", serif;
+    font-size: 43px;
+}
+
+.wall-price-card > span {
+    color: #806b5d;
+    font-size: 12px;
+}
+
+.wall-price-divider {
+    height: 1px;
+    margin: 30px 0;
+    background: #d7c1ad;
+}
+
+.wall-price-detail {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin: 20px 0;
+}
+
+.wall-price-detail span {
+    color: #806b5d;
+    font-size: 11px;
+}
+
+.wall-price-detail strong {
+    color: #49352b;
+    font-size: 12px;
+    text-align: right;
+}
+
+.wall-price-note {
+    margin-top: 30px;
+    padding-top: 20px;
+    border-top: 1px solid #d7c1ad;
+    color: #806b5d;
+    font-size: 11px;
+    line-height: 1.8;
+}
+
+/* Alerts */
+
+.wall-alert {
+    margin-top: 22px;
+    padding: 15px 20px;
+    border-radius: 4px;
+    font-size: 13px;
+}
+
+.wall-success {
+    background: #edf3e9;
+    color: #49643c;
+}
+
+.wall-error {
+    background: #fff0ed;
+    color: #a33d2c;
+}
+
+/* My bookings */
+
+.wall-my-bookings {
+    margin-top: 85px;
+}
+
+.wall-bookings-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.wall-booking-card {
+    padding: 27px;
+    background: #fffaf3;
+    border: 1px solid #eadbcb;
+    transition: 0.3s;
+}
+
+.wall-booking-card:hover {
+    box-shadow: 0 10px 25px rgba(73, 53, 43, 0.08);
+}
+
+.wall-card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+}
+
+.wall-card-top > div > p {
+    color: #a6533b;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+}
+
+.wall-card-top h3 {
+    margin-top: 10px;
+    font-family: "Playfair Display", serif;
+    font-size: 20px;
+}
+
+.wall-status {
+    padding: 8px 12px;
+    border-radius: 30px;
+    background: #edf3e9;
+    color: #49643c;
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: capitalize;
+}
+
+.wall-status-cancelled {
+    background: #fff0ed;
+    color: #a33d2c;
+}
+
+.wall-status-pending {
+    background: #fff4df;
+    color: #956b26;
+}
+
+.wall-booking-details {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin: 25px 0;
+    padding: 20px 0;
+    border-top: 1px solid #eadbcb;
+    border-bottom: 1px solid #eadbcb;
+}
+
+.wall-booking-details div {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.wall-booking-details span,
+.wall-address > span {
+    color: #99887c;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.wall-booking-details strong {
+    color: #49352b;
+    font-family: "Playfair Display", serif;
+    font-size: 17px;
+}
+
+.wall-address p {
+    margin-top: 10px;
+    color: #756458;
+    font-size: 12px;
+    line-height: 1.8;
+    overflow-wrap: anywhere;
+}
+
+.wall-cancel-button {
+    margin-top: 22px;
+    padding: 11px 18px;
+    border: 1px solid #a6533b;
+    border-radius: 3px;
+    background: transparent;
+    color: #a6533b;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.wall-cancel-button:hover:not(:disabled) {
+    background: #a6533b;
+    color: white;
+}
+
+.wall-cancel-button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.wall-cannot-cancel {
+    margin-top: 20px;
+    color: #99887c;
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+/* Empty and loading states */
+
+.wall-empty,
+.wall-loading {
+    padding: 55px 20px;
+    background: #fffaf3;
+    border: 1px solid #eadbcb;
+    text-align: center;
+}
+
+.wall-empty > span {
+    color: #a6533b;
+    font-size: 55px;
+}
+
+.wall-empty h3 {
+    margin: 15px 0;
+    font-family: "Playfair Display", serif;
+    font-size: 26px;
+}
+
+.wall-empty p,
+.wall-loading p {
+    color: #88786d;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.wall-loader {
+    width: 35px;
+    height: 35px;
+    margin: 0 auto 15px;
+    border: 3px solid #ead9c8;
+    border-top-color: #a6533b;
+    border-radius: 50%;
+    animation: wall-spin 0.8s linear infinite;
+}
+
+@keyframes wall-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* Footer */
+
+.wall-footer {
+    padding: 35px 20px;
+    background: #f1e4d5;
+    text-align: center;
+}
+
+.wall-footer p {
+    margin: 10px 0;
+    color: #88786d;
+    font-size: 12px;
+}
+
+/* Responsive */
+
+@media (max-width: 850px) {
+    .wall-navbar {
+        flex-wrap: wrap;
+    }
+
+    .wall-nav-links {
+        order: 3;
+        width: 100%;
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+
+    .wall-booking-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .wall-price-card {
+        min-height: 300px;
+    }
+}
+
+@media (max-width: 600px) {
+    .wall-navbar {
+        padding: 15px 5%;
+    }
+
+    .wall-nav-links {
+        gap: 15px;
+    }
+
+    .wall-nav-links a {
+        font-size: 10px;
+    }
+
+    .wall-hero {
+        min-height: 350px;
+        padding: 55px 7%;
+    }
+
+    .wall-hero h1 {
+        font-size: 39px;
+    }
+
+    .wall-hero-decoration {
+        right: 2%;
+        font-size: 100px;
+    }
+
+    .wall-main {
+        width: 90%;
+        padding: 50px 0;
+    }
+
+    .wall-section-heading h2 {
+        font-size: 28px;
+    }
+
+    .wall-booking-form {
+        padding: 23px;
+    }
+
+    .wall-bookings-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .wall-card-top {
+        flex-wrap: wrap;
+    }
+}

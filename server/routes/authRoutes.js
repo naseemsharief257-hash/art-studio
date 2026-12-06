@@ -1,3 +1,4 @@
+
 const express = require("express");
 const bcrypt = require("bcryptjs");
 const jwt = require("jsonwebtoken");
@@ -5,12 +6,32 @@ const User = require("../models/User");
 
 const router = express.Router();
 
-// REGISTER
+// REGISTER NEW USER
 router.post("/register", async (req, res) => {
     try {
         const { name, email, password } = req.body;
 
-        const existingUser = await User.findOne({ email });
+        // Validate required fields
+        if (!name || !email || !password) {
+            return res.status(400).json({
+                message: "Name, email and password are required"
+            });
+        }
+
+        // Validate password length
+        if (password.length < 8) {
+            return res.status(400).json({
+                message: "Password must be at least 8 characters"
+            });
+        }
+
+        // Normalize email
+        const normalizedEmail = email.trim().toLowerCase();
+
+        // Check whether email already exists
+        const existingUser = await User.findOne({
+            email: normalizedEmail
+        });
 
         if (existingUser) {
             return res.status(400).json({
@@ -18,15 +39,18 @@ router.post("/register", async (req, res) => {
             });
         }
 
+        // Hash password using bcrypt
         const hashedPassword = await bcrypt.hash(password, 10);
 
+        // Create new customer account
         const user = await User.create({
-            name: name,
-            email: email,
-            password: hashedPassword
+            name: name.trim(),
+            email: normalizedEmail,
+            password: hashedPassword,
+            role: "customer"
         });
 
-        res.status(201).json({
+        return res.status(201).json({
             message: "User registered successfully",
             user: {
                 id: user._id,
@@ -37,20 +61,32 @@ router.post("/register", async (req, res) => {
         });
 
     } catch (error) {
-        console.log(error);
+        console.error("Registration error:", error);
 
-        res.status(500).json({
+        return res.status(500).json({
             message: "Registration failed"
         });
     }
 });
 
-// LOGIN
+
+// LOGIN USER
 router.post("/login", async (req, res) => {
     try {
         const { email, password } = req.body;
 
-        const user = await User.findOne({ email });
+        if (!email || !password) {
+            return res.status(400).json({
+                message: "Email and password are required"
+            });
+        }
+
+        const normalizedEmail = email.trim().toLowerCase();
+
+        // Find user
+        const user = await User.findOne({
+            email: normalizedEmail
+        });
 
         if (!user) {
             return res.status(401).json({
@@ -58,6 +94,7 @@ router.post("/login", async (req, res) => {
             });
         }
 
+        // Compare entered password with stored bcrypt hash
         const isPasswordCorrect = await bcrypt.compare(
             password,
             user.password
@@ -69,6 +106,11 @@ router.post("/login", async (req, res) => {
             });
         }
 
+        if (!process.env.JWT_SECRET) {
+            throw new Error("JWT_SECRET is missing from server/.env");
+        }
+
+        // Generate JWT token
         const token = jwt.sign(
             {
                 id: user._id,
@@ -80,7 +122,7 @@ router.post("/login", async (req, res) => {
             }
         );
 
-        res.json({
+        return res.status(200).json({
             message: "Login successful",
             token: token,
             user: {
@@ -92,9 +134,9 @@ router.post("/login", async (req, res) => {
         });
 
     } catch (error) {
-        console.log(error);
+        console.error("Login error:", error);
 
-        res.status(500).json({
+        return res.status(500).json({
             message: "Login failed"
         });
     }
