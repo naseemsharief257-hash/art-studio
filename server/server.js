@@ -4,7 +4,7 @@ const dotenv = require("dotenv");
 const connectDB = require("./config/db");
 
 const authRoutes = require("./routes/authRoutes");
-const paintingRoutes = require("./routes/paintingRoutes");
+const paintingroutes = require("./routes/paintingroutes");
 const orderRoutes = require("./routes/orderRoutes");
 const wallBookingRoutes = require("./routes/wallBookingRoutes");
 const potteryRoutes = require("./routes/potteryRoutes");
