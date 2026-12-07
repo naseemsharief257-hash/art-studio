@@ -1,5 +1,5 @@
 const express = require("express");
-const WallBooking = require("../models/WallBooking");
+const WallBooking = require("../models/wallBooking");
 const authMiddleware = require("../middleware/authMiddleware");
 const adminMiddleware = require("../middleware/adminMiddleware");
 
